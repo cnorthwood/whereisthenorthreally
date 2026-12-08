@@ -46,17 +46,12 @@ securityContext: {}
   # runAsNonRoot: true
   # runAsUser: 1000
 
-resources: {}
-  # We usually recommend not to specify default resources and to leave this as a conscious
-  # choice for the user. This also increases chances charts run on environments with little
-  # resources, such as Minikube. If you do want to specify resources, uncomment the following
-  # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
-  # limits:
-  #   cpu: 100m
-  #   memory: 128Mi
-  # requests:
-  #   cpu: 100m
-  #   memory: 128Mi
+# Sized from observed usage on coven: about 20% above the p95 working set, and at least 10m CPU. No limits (see
+# https://github.com/omelette-gay/coven/blob/main/docs/cluster-overview.md#resource-requests)
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
 
 nodeSelector: {}
 
@@ -78,8 +73,17 @@ mariadb-cluster:
     image: mariadb:12.3.4@sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3 # renovate: datasource=docker
     updateStrategy:
       mariadbAutoUpgradeEnabled: true
+    # Sized from observed usage on coven, as for resources above
+    resources:
+      requests:
+        cpu: 10m
+        memory: 256Mi
     # Set explicitly for the same reason as the image above: the operator fills in its default
     # exporter once and never changes it again. Renovate updates it the same way.
     metrics:
       exporter:
         image: prom/mysqld-exporter:v0.21.0@sha256:afad0c59a154fea24ca5ea0e6f95f2b0b168601b111266963dc8a347715b5318 # renovate: datasource=docker
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
