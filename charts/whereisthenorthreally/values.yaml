@@ -70,7 +70,7 @@ mariadb-cluster:
     # once when the database is created and never changes it again. Kept up to date by the
     # custom regex manager in renovate.json, which looks for the comment at the end of the line.
     # Uses Docker Hub because Renovate gets rate limited (429) by docker-registry1.mariadb.com.
-    image: mariadb:12.3.4@sha256:7a6c5d2070f93bb2b233ca818e46dc5ae2f25dd655f794e5216e36dba2d114a3 # renovate: datasource=docker
+    image: mariadb:12.3.4@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba # renovate: datasource=docker
     updateStrategy:
       mariadbAutoUpgradeEnabled: true
     # Sized from observed usage on coven, as for resources above
