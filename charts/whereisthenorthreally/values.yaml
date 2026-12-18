@@ -64,6 +64,10 @@ mariadb-cluster:
     database: whereisthenorthreally
     username: whereisthenorthreally
     replicas: 1
+    # The app the database's pods belong to (see the chart's labels in _helpers.tpl)
+    inheritMetadata:
+      labels:
+        app.kubernetes.io/part-of: whereisthenorthreally
     galera:
       enabled: false
     # Set explicitly so it can be updated: if left unset, the operator fills in its default

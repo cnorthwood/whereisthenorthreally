@@ -13,6 +13,7 @@ spec:
     metadata:
       labels:
         {{- include "whereisthenorthreally.selectorLabels" . | nindent 8 }}
+        {{- include "whereisthenorthreally.partOfLabel" . | nindent 8 }}
       annotations:
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}

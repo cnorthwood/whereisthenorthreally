@@ -15,4 +15,6 @@ spec:
     staticConfig:
       static:
         - "https://{{ .Values.ingress.hostname }}/whereisthenorthreally/"
+      labels:
+        part_of: {{ include "whereisthenorthreally.partOf" . }}
 {{- end }}

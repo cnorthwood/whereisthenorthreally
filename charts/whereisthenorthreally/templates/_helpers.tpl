@@ -36,6 +36,7 @@ Common labels
 {{- define "whereisthenorthreally.labels" -}}
 helm.sh/chart: {{ include "whereisthenorthreally.chart" . }}
 {{ include "whereisthenorthreally.selectorLabels" . }}
+{{ include "whereisthenorthreally.partOfLabel" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -48,4 +49,16 @@ Selector labels
 {{- define "whereisthenorthreally.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "whereisthenorthreally.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+The app this belongs to, for coven's alerts (see docs/deploying-apps.md in omelette-gay/coven). Not a selector label, as
+a Deployment's selector can't change
+*/}}
+{{- define "whereisthenorthreally.partOf" -}}
+whereisthenorthreally
+{{- end }}
+
+{{- define "whereisthenorthreally.partOfLabel" -}}
+app.kubernetes.io/part-of: {{ include "whereisthenorthreally.partOf" . }}
 {{- end }}
