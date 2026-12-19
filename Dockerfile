@@ -1,4 +1,4 @@
-FROM php:8.6-apache@sha256:80f410839506c2233659b991cf9554c3c71154e0335279590f9f29b4080f6df6
+FROM php:8.6-apache@sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac
 
 RUN docker-php-ext-configure mysqli
 RUN docker-php-ext-install mysqli
